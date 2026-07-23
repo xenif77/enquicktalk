@@ -1,1 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnQuickTalk - Start speaking English</title>
+    <style>
+        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f9fafb; color: #111827; display: flex; align-items: center; justify-content: center; height: 100vh; text-align: center; padding: 20px; }
+        .container { max-width: 600px; }
+        h1 { font-size: 3rem; margin-bottom: 0.5rem; line-height: 1.2; }
+        p { font-size: 1.1rem; color: #4b5563; margin-bottom: 2rem; line-height: 1.6; }
+        form { display: flex; flex-direction: column; gap: 10px; max-width: 350px; margin: 0 auto; }
+        input[type="email"] { padding: 14px; font-size: 1rem; border: 1px solid #d1d5db; border-radius: 8px; outline: none; }
+        input[type="email"]:focus { border-color: #2563eb; }
+        button { padding: 14px; font-size: 1rem; font-weight: bold; color: white; background-color: #2563eb; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.2s; }
+        button:hover { background-color: #1d4ed8; }
+        .note { font-size: 0.85rem; color: #6b7280; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Stop studying English.<br>Start speaking it.</h1>
+        <p>EnQuickTalk is a free, audio-only platform where you practice English by talking about your passions. Join 4-person rooms dedicated to F1, Football, Tech, and more. No video. No stress. Just real conversations.</p>
+        <form onsubmit="alert('W następnym kroku podepniemy system do zbierania e-maili!'); return false;">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">Join the Waitlist</button>
+        </form>
+        <p class="note">Drop your email to get early access to our Beta. 100% free forever for early birds.</p>
+    </div>
+</body>
+</html>
 
