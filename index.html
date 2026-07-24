@@ -5,144 +5,183 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EnQuickTalk – Start speaking English today</title>
     <style>
-        * { 
-            box-sizing: border-box; 
-            margin: 0; 
-            padding: 0; 
-        }
+        /* Reset i podstawy */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(135deg, #f0f4ff 0%, #e5e9f4 100%);
-            color: #1e293b;
+            background-color: #0b0f19;
+            color: #e2e8f0;
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
             padding: 20px;
+            overflow: hidden;
+            position: relative;
         }
-        .container {
+
+        /* Nowoczesne kule światła w tle */
+        .bg-glow {
+            position: absolute;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.5;
+            border-radius: 50%;
+        }
+        .glow-1 {
+            top: -10%; left: -10%; width: 500px; height: 500px; background: #2563eb;
+        }
+        .glow-2 {
+            bottom: -10%; right: -10%; width: 500px; height: 500px; background: #7c3aed;
+        }
+
+        /* Efekt matowego szkła (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            padding: 60px 40px;
             max-width: 800px;
             width: 100%;
-        }
-        .card {
-            background: #ffffff;
-            border-radius: 24px;
-            padding: 50px 40px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
             text-align: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            z-index: 1;
         }
+
+        /* Detale typograficzne */
         .badge {
             display: inline-block;
-            background: #eff6ff;
-            color: #2563eb;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
             font-weight: 600;
-            font-size: 0.875rem;
-            padding: 6px 16px;
-            border-radius: 999px;
-            margin-bottom: 24px;
-            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(59,130,246,0.15);
         }
         h1 {
-            font-size: 2.75rem;
+            font-size: 3.5rem;
             font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            color: #0f172a;
-            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            /* Gradient na tekście */
+            background: linear-gradient(to right, #ffffff, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1.5px;
         }
         p.description {
-            font-size: 1.125rem;
-            color: #475569;
+            font-size: 1.2rem;
+            color: #94a3b8;
             line-height: 1.6;
             margin-bottom: 40px;
             max-width: 600px;
             margin-left: auto;
             margin-right: auto;
+            font-weight: 300;
         }
+
+        /* Innowacyjny Formularz */
         form {
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            max-width: 480px;
-            margin: 0 auto 20px auto;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto 24px auto;
         }
         input[type="email"] {
-            padding: 16px 20px;
+            padding: 18px 24px;
             font-size: 1rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-radius: 16px;
             outline: none;
-            transition: border-color 0.2s;
+            transition: all 0.3s ease;
             width: 100%;
+        }
+        input[type="email"]::placeholder {
+            color: #64748b;
         }
         input[type="email"]:focus {
             border-color: #3b82f6;
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
         }
         button {
-            padding: 16px 32px;
-            font-size: 1.125rem;
+            padding: 18px 32px;
+            font-size: 1.05rem;
             font-weight: 600;
             color: #ffffff;
-            background-color: #2563eb;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
             border: none;
-            border-radius: 12px;
+            border-radius: 16px;
             cursor: pointer;
-            transition: background-color 0.2s, transform 0.1s;
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
             width: 100%;
         }
         button:hover {
-            background-color: #1d4ed8;
             transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(124, 58, 237, 0.4);
         }
         .note {
-            font-size: 0.875rem;
-            color: #94a3b8;
-            margin-bottom: 0;
+            font-size: 0.85rem;
+            color: #64748b;
         }
 
-        /* Responsywność dla komputerów (większych ekranów) */
+        /* Widok na komputerze - integracja przycisku z polem w jedną 'pigułkę' */
         @media (min-width: 600px) {
             form {
                 flex-direction: row;
+                background: rgba(0, 0, 0, 0.25);
+                padding: 8px;
+                border-radius: 20px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
             }
             input[type="email"] {
                 flex-grow: 1;
-                width: auto;
+                background: transparent;
+                border: none;
+                box-shadow: none !important;
             }
             button {
                 flex-shrink: 0;
                 width: auto;
+                border-radius: 14px;
             }
         }
 
-        /* Responsywność dla małych telefonów */
+        /* Widok na telefonie - dostosowanie wielkości */
         @media (max-width: 600px) {
-            h1 {
-                font-size: 2rem;
-            }
-            .card {
-                padding: 40px 20px;
-            }
+            h1 { font-size: 2.2rem; }
+            .glass-card { padding: 40px 20px; border-radius: 24px; }
+            .bg-glow { filter: blur(60px); }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="card">
-            <div class="badge">100% Free Access</div>
-            <h1>Break the language barrier.<br>Start speaking English today.</h1>
-            <p class="description">EnQuickTalk is an audio-only platform designed for real conversational practice. Join small, 4-person voice rooms to chat with other learners in a stress-free environment. No video cameras, no judgment, and no hidden fees.</p>
-            
-            <!-- Twój działający formularz Formspree -->
-            <form action="https://formspree.io/f/xzdnjjdd" method="POST">
-                <input type="email" name="email" placeholder="Enter your email address" required>
-                <button type="submit">Join the Waitlist</button>
-            </form>
-            
-            <p class="note">Drop your email to get early access. We will notify you when we launch.</p>
-        </div>
+    <!-- Kule świetlne w tle -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    
+    <div class="glass-card">
+        <div class="badge">Next-Gen Learning</div>
+        <h1>Break the barrier.<br>Start speaking.</h1>
+        <p class="description">EnQuickTalk is an audio-first platform for real conversational practice. Join small voice rooms to chat with other learners in a stress-free environment. No cameras, no judgment.</p>
+        
+        <form action="https://formspree.io/f/xzdnjjdd" method="POST">
+            <input type="email" name="email" placeholder="Enter your email address" required>
+            <button type="submit">Join Early Access</button>
+        </form>
+        
+        <p class="note">Reserve your spot. 100% Free forever for early adopters.</p>
     </div>
 </body>
 </html>
