@@ -3,31 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EnQuickTalk - Start speaking English</title>
+    <title>EnQuickTalk – Start speaking English today</title>
     <style>
-        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f9fafb; color: #111827; display: flex; align-items: center; justify-content: center; height: 100vh; text-align: center; padding: 20px; }
-        .container { max-width: 600px; }
-        h1 { font-size: 3rem; margin-bottom: 0.5rem; line-height: 1.2; }
-        p { font-size: 1.1rem; color: #4b5563; margin-bottom: 2rem; line-height: 1.6; }
-        form { display: flex; flex-direction: column; gap: 10px; max-width: 350px; margin: 0 auto; }
-        input[type="email"] { padding: 14px; font-size: 1rem; border: 1px solid #d1d5db; border-radius: 8px; outline: none; }
-        input[type="email"]:focus { border-color: #2563eb; }
-        button { padding: 14px; font-size: 1rem; font-weight: bold; color: white; background-color: #2563eb; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.2s; }
-        button:hover { background-color: #1d4ed8; }
-        .note { font-size: 0.85rem; color: #6b7280; margin-top: 1rem; }
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e5e9f4 100%);
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0f172a;
+            letter-spacing: -1px;
+        }
+        p.description {
+            font-size: 1.125rem;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 480px;
+            margin: 0 auto 20px auto;
+        }
+        input[type="email"] {
+            padding: 16px 20px;
+            font-size: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+        input[type="email"]:focus {
+            border-color: #3b82f6;
+        }
+        button {
+            padding: 16px 32px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #2563eb;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+            width: 100%;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        .note {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-bottom: 0;
+        }
+
+        /* Responsywność dla komputerów (większych ekranów) */
+        @media (min-width: 600px) {
+            form {
+                flex-direction: row;
+            }
+            input[type="email"] {
+                flex-grow: 1;
+                width: auto;
+            }
+            button {
+                flex-shrink: 0;
+                width: auto;
+            }
+        }
+
+        /* Responsywność dla małych telefonów */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .card {
+                padding: 40px 20px;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-                <h1>Break the language barrier.<br>Start speaking English today.</h1>
-        <p>EnQuickTalk is a 100% free, audio-only platform designed for real conversational practice. Join small, 4-person voice rooms to chat with other learners in a stress-free environment. No video cameras, no judgment, and no hidden fees. Just turn on your mic and build your confidence.</p>
-        <form action="https://formspree.io/f/xzdnjjdd" method="POST">
-            <input type="email" name="email" placeholder="Enter your email address" required>
-            <button type="submit">Join the Waitlist</button>
-        </form>
-        <p class="note">Drop your email to get early access to our Beta. 100% free forever for early birds.</p>
+        <div class="card">
+            <div class="badge">100% Free Access</div>
+            <h1>Break the language barrier.<br>Start speaking English today.</h1>
+            <p class="description">EnQuickTalk is an audio-only platform designed for real conversational practice. Join small, 4-person voice rooms to chat with other learners in a stress-free environment. No video cameras, no judgment, and no hidden fees.</p>
+            
+            <!-- Twój działający formularz Formspree -->
+            <form action="https://formspree.io/f/xzdnjjdd" method="POST">
+                <input type="email" name="email" placeholder="Enter your email address" required>
+                <button type="submit">Join the Waitlist</button>
+            </form>
+            
+            <p class="note">Drop your email to get early access. We will notify you when we launch.</p>
+        </div>
     </div>
 </body>
 </html>
- 
-
